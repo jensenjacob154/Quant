@@ -129,4 +129,3 @@ class RandomPredictionModel(BaseModel):
 
 # Register the model
 ModelFactory.register('RandomPrediction', RandomPredictionModel)
-# ...existing code...
