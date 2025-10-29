@@ -1,0 +1,192 @@
+schema_type: engine
+name: multi_strategy_engine
+version: 1.0.0
+description: Engine with multiple strategies and meta-model
+
+models:
+  
+  # Base Model - Trend Following
+  - name: macd_trend
+    type: base
+    category: trend_following
+    class_name: MACDModel
+    module: models.trend.macd
+    lookback_history: 50
+    training_history: 252
+    retrain_frequency: 21
+    warm_start: true
+    save_path: models/saved_states/macd_trend.pkl
+    parameters:
+      short_period: 12
+      long_period: 26
+      signal_period: 9
+      volatility_adjustment: true
+    required_features:
+      - close
+      - EMA_12
+      - EMA_26
+    auxiliary_dependencies:
+      - volatility_predictor
+      - regime_detector
+  
+  # Base Model - Mean Reversion
+  - name: rsi_mean_reversion
+    type: base
+    category: mean_reversion
+    class_name: RSIModel
+    module: models.mean_reversion.rsi
+    lookback_history: 30
+    training_history: 252
+    retrain_frequency: 21
+    warm_start: true
+    save_path: models/saved_states/rsi_mean_reversion.pkl
+    parameters:
+      period: 14
+      overbought: 70
+      oversold: 30
+      use_regime_filter: true
+    required_features:
+      - close
+      - RSI_14
+    auxiliary_dependencies:
+      - regime_detector
+  
+  # Base Model - Breakout
+  - name: breakout_strategy
+    type: base
+    category: trend_following
+    class_name: BreakoutModel
+    module: models.trend.breakout
+    lookback_history: 40
+    training_history: 252
+    retrain_frequency: 21
+    parameters:
+      lookback_period: 20
+      atr_multiplier: 2.0
+      volume_confirmation: true
+    required_features:
+      - close
+      - high
+      - low
+      - volume
+      - ATR_14
+    auxiliary_dependencies:
+      - volatility_predictor
+  
+  # Auxiliary Model - Regime Detection
+  - name: regime_detector
+    type: auxiliary
+    class_name: HMMRegimeModel
+    module: models.auxiliary.regime
+    lookback_history: 60
+    training_history: 504
+    retrain_frequency: 42
+    parameters:
+      n_states: 3
+      covariance_type: full
+    required_features:
+      - close
+      - volume
+      - volatility_20
+    auxiliary_dependencies: []
+      
+  # Auxiliary Model - Volatility Prediction
+  - name: volatility_predictor
+    type: auxiliary
+    class_name: GARCHModel
+    module: models.auxiliary.volatility
+    lookback_history: 20
+    training_history: 252
+    retrain_frequency: 21
+    parameters:
+      p: 1
+      q: 1
+      distribution: normal
+    required_features:
+      - close
+    auxiliary_dependencies: []
+  
+  # Meta Model - Ensemble
+  - name: meta_ensemble
+    type: meta
+    class_name: WeightedEnsemble
+    module: models.meta.ensemble
+    lookback_history: 50
+    training_history: 252
+    retrain_frequency: 21
+    warm_start: true
+    save_path: models/saved_states/meta_ensemble.pkl
+    parameters:
+      combination_method: learned_weights
+      learning_rate: 0.01
+      min_confidence: 0.3
+      use_regime_weighting: true
+    auxiliary_dependencies:
+      - macd_trend
+      - rsi_mean_reversion
+      - breakout_strategy
+      - regime_detector
+
+features:
+  # Price data
+  - open
+  - high
+  - low
+  - close
+  - volume
+  
+  # Moving averages
+  - SMA_20
+  - SMA_50
+  - SMA_200
+  - EMA_12
+  - EMA_26
+  
+  # Momentum indicators
+  - RSI_14
+  - MACD
+  - ROC_10
+  
+  # Volatility indicators
+  - ATR_14
+  - volatility_20
+  - BB_upper_20
+  - BB_lower_20
+  
+  # Volume indicators
+  - Volume_SMA_20
+
+execution:
+  parallel_models: false  # Set true if models can run in parallel
+  save_intermediate: true
+  cache:
+    enabled: true
+    max_size: 1000
+    strategy: lru
+  error_handling:
+    continue_on_error: true
+    fallback_to_cache: true
+    max_retries: 3
+
+monitoring:
+  enabled: true
+  log_predictions: true
+  track_performance: true
+  alert_on_errors: true
+  metrics:
+    - prediction_time
+    - cache_hit_rate
+    - retrain_frequency
+    - prediction_count
+    - error_rate
+
+factory:
+  auto_load: true
+  module_path: Quant.models
+  validate_on_load: true
+
+persistence:
+  auto_save: true
+  save_frequency: weekly
+  state_dir: models/states/multi_strategy
+  keep_history: 5

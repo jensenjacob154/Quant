@@ -1,0 +1,36 @@
+schema_type: model
+name: macd_optimized
+version: 1.0.0
+description: Optimized MACD model from hyperparameter tuning
+type: base
+category: trend_following
+class_name: MACDModel
+module: models.trend.macd
+
+lookback_history: 50
+training_history: 252
+retrain_frequency: 21
+warm_start: true
+save_path: models/saved_states/macd_optimized.pkl
+
+parameters:
+  short_period: 10
+  long_period: 30
+  signal_period: 8
+  threshold: 0.02
+  volatility_adjustment: true
+  min_confidence: 0.4
+
+required_features:
+  - close
+  - volume
+  - EMA_10
+  - EMA_30
+
+auxiliary_dependencies:
+  - volatility_predictor
+
+settings:
+  normalize_inputs: true
+  use_adaptive_threshold: true
+  log_signals: false

@@ -1,0 +1,523 @@
+{
+  "best_params": {
+    "short_period": 10,
+    "long_period": 22,
+    "signal_period": 7,
+    "threshold": 0.001
+  },
+  "best_score": -Infinity,
+  "test_scores": [
+    NaN
+  ],
+  "config": {
+    "n_trials": 20,
+    "optimization_metric": "sharpe_ratio",
+    "optimization_direction": "maximize"
+  },
+  "hyperparameter_space": {
+    "short_period": {
+      "type": "categorical",
+      "values": [
+        8,
+        10,
+        12,
+        15
+      ],
+      "default": 12,
+      "description": "Fast EMA period"
+    },
+    "long_period": {
+      "type": "int",
+      "range": [
+        20,
+        40
+      ],
+      "step": 2,
+      "default": 26,
+      "description": "Slow EMA period"
+    },
+    "signal_period": {
+      "type": "int",
+      "range": [
+        7,
+        12
+      ],
+      "default": 9,
+      "description": "Signal line period"
+    },
+    "threshold": {
+      "type": "float",
+      "range": [
+        0.001,
+        0.05
+      ],
+      "step": 0.005,
+      "default": 0.02,
+      "description": "Signal threshold"
+    }
+  },
+  "is_multiobjective": false,
+  "objectives": null,
+  "trials": [
+    {
+      "number": 0,
+      "value": -Infinity,
+      "datetime_start": "2025-10-28 21:21:57.497521",
+      "datetime_complete": "2025-10-28 21:21:57.499730",
+      "duration": "0 days 00:00:00.002209",
+      "params_long_period": 22,
+      "params_short_period": 10,
+      "params_signal_period": 7,
+      "params_threshold": 0.001,
+      "user_attrs_suggested_params": {
+        "short_period": 10,
+        "long_period": 22,
+        "signal_period": 7,
+        "threshold": 0.001
+      },
+      "user_attrs_train_score": -Infinity,
+      "user_attrs_train_scores": [
+        -Infinity,
+        -Infinity
+      ],
+      "state": "COMPLETE"
+    },
+    {
+      "number": 1,
+      "value": -Infinity,
+      "datetime_start": "2025-10-28 21:21:57.500118",
+      "datetime_complete": "2025-10-28 21:21:57.500744",
+      "duration": "0 days 00:00:00.000626",
+      "params_long_period": 40,
+      "params_short_period": 8,
+      "params_signal_period": 11,
+      "params_threshold": 0.011,
+      "user_attrs_suggested_params": {
+        "short_period": 8,
+        "long_period": 40,
+        "signal_period": 11,
+        "threshold": 0.011
+      },
+      "user_attrs_train_score": -Infinity,
+      "user_attrs_train_scores": [
+        -Infinity,
+        -Infinity
+      ],
+      "state": "COMPLETE"
+    },
+    {
+      "number": 2,
+      "value": -Infinity,
+      "datetime_start": "2025-10-28 21:21:57.501225",
+      "datetime_complete": "2025-10-28 21:21:57.501727",
+      "duration": "0 days 00:00:00.000502",
+      "params_long_period": 28,
+      "params_short_period": 15,
+      "params_signal_period": 8,
+      "params_threshold": 0.031,
+      "user_attrs_suggested_params": {
+        "short_period": 15,
+        "long_period": 28,
+        "signal_period": 8,
+        "threshold": 0.031
+      },
+      "user_attrs_train_score": -Infinity,
+      "user_attrs_train_scores": [
+        -Infinity,
+        -Infinity
+      ],
+      "state": "COMPLETE"
+    },
+    {
+      "number": 3,
+      "value": -Infinity,
+      "datetime_start": "2025-10-28 21:21:57.501972",
+      "datetime_complete": "2025-10-28 21:21:57.502444",
+      "duration": "0 days 00:00:00.000472",
+      "params_long_period": 36,
+      "params_short_period": 15,
+      "params_signal_period": 8,
+      "params_threshold": 0.026000000000000002,
+      "user_attrs_suggested_params": {
+        "short_period": 15,
+        "long_period": 36,
+        "signal_period": 8,
+        "threshold": 0.026000000000000002
+      },
+      "user_attrs_train_score": -Infinity,
+      "user_attrs_train_scores": [
+        -Infinity,
+        -Infinity
+      ],
+      "state": "COMPLETE"
+    },
+    {
+      "number": 4,
+      "value": -Infinity,
+      "datetime_start": "2025-10-28 21:21:57.502688",
+      "datetime_complete": "2025-10-28 21:21:57.503136",
+      "duration": "0 days 00:00:00.000448",
+      "params_long_period": 20,
+      "params_short_period": 12,
+      "params_signal_period": 12,
+      "params_threshold": 0.046,
+      "user_attrs_suggested_params": {
+        "short_period": 12,
+        "long_period": 20,
+        "signal_period": 12,
+        "threshold": 0.046
+      },
+      "user_attrs_train_score": -Infinity,
+      "user_attrs_train_scores": [
+        -Infinity,
+        -Infinity
+      ],
+      "state": "COMPLETE"
+    },
+    {
+      "number": 5,
+      "value": -Infinity,
+      "datetime_start": "2025-10-28 21:21:57.503369",
+      "datetime_complete": "2025-10-28 21:21:57.503829",
+      "duration": "0 days 00:00:00.000460",
+      "params_long_period": 28,
+      "params_short_period": 8,
+      "params_signal_period": 7,
+      "params_threshold": 0.021,
+      "user_attrs_suggested_params": {
+        "short_period": 8,
+        "long_period": 28,
+        "signal_period": 7,
+        "threshold": 0.021
+      },
+      "user_attrs_train_score": -Infinity,
+      "user_attrs_train_scores": [
+        -Infinity,
+        -Infinity
+      ],
+      "state": "COMPLETE"
+    },
+    {
+      "number": 6,
+      "value": -Infinity,
+      "datetime_start": "2025-10-28 21:21:57.504060",
+      "datetime_complete": "2025-10-28 21:21:57.504830",
+      "duration": "0 days 00:00:00.000770",
+      "params_long_period": 26,
+      "params_short_period": 10,
+      "params_signal_period": 10,
+      "params_threshold": 0.026000000000000002,
+      "user_attrs_suggested_params": {
+        "short_period": 10,
+        "long_period": 26,
+        "signal_period": 10,
+        "threshold": 0.026000000000000002
+      },
+      "user_attrs_train_score": -Infinity,
+      "user_attrs_train_scores": [
+        -Infinity,
+        -Infinity
+      ],
+      "state": "COMPLETE"
+    },
+    {
+      "number": 7,
+      "value": -Infinity,
+      "datetime_start": "2025-10-28 21:21:57.505075",
+      "datetime_complete": "2025-10-28 21:21:57.505510",
+      "duration": "0 days 00:00:00.000435",
+      "params_long_period": 38,
+      "params_short_period": 10,
+      "params_signal_period": 10,
+      "params_threshold": 0.046,
+      "user_attrs_suggested_params": {
+        "short_period": 10,
+        "long_period": 38,
+        "signal_period": 10,
+        "threshold": 0.046
+      },
+      "user_attrs_train_score": -Infinity,
+      "user_attrs_train_scores": [
+        -Infinity,
+        -Infinity
+      ],
+      "state": "COMPLETE"
+    },
+    {
+      "number": 8,
+      "value": -Infinity,
+      "datetime_start": "2025-10-28 21:21:57.505745",
+      "datetime_complete": "2025-10-28 21:21:57.506176",
+      "duration": "0 days 00:00:00.000431",
+      "params_long_period": 28,
+      "params_short_period": 15,
+      "params_signal_period": 8,
+      "params_threshold": 0.041,
+      "user_attrs_suggested_params": {
+        "short_period": 15,
+        "long_period": 28,
+        "signal_period": 8,
+        "threshold": 0.041
+      },
+      "user_attrs_train_score": -Infinity,
+      "user_attrs_train_scores": [
+        -Infinity,
+        -Infinity
+      ],
+      "state": "COMPLETE"
+    },
+    {
+      "number": 9,
+      "value": -Infinity,
+      "datetime_start": "2025-10-28 21:21:57.506405",
+      "datetime_complete": "2025-10-28 21:21:57.506826",
+      "duration": "0 days 00:00:00.000421",
+      "params_long_period": 36,
+      "params_short_period": 12,
+      "params_signal_period": 7,
+      "params_threshold": 0.046,
+      "user_attrs_suggested_params": {
+        "short_period": 12,
+        "long_period": 36,
+        "signal_period": 7,
+        "threshold": 0.046
+      },
+      "user_attrs_train_score": -Infinity,
+      "user_attrs_train_scores": [
+        -Infinity,
+        -Infinity
+      ],
+      "state": "COMPLETE"
+    },
+    {
+      "number": 10,
+      "value": -Infinity,
+      "datetime_start": "2025-10-28 21:21:57.507053",
+      "datetime_complete": "2025-10-28 21:21:57.510600",
+      "duration": "0 days 00:00:00.003547",
+      "params_long_period": 20,
+      "params_short_period": 10,
+      "params_signal_period": 9,
+      "params_threshold": 0.001,
+      "user_attrs_suggested_params": {
+        "short_period": 10,
+        "long_period": 20,
+        "signal_period": 9,
+        "threshold": 0.001
+      },
+      "user_attrs_train_score": -Infinity,
+      "user_attrs_train_scores": [
+        -Infinity,
+        -Infinity
+      ],
+      "state": "COMPLETE"
+    },
+    {
+      "number": 11,
+      "value": -Infinity,
+      "datetime_start": "2025-10-28 21:21:57.510945",
+      "datetime_complete": "2025-10-28 21:21:57.513710",
+      "duration": "0 days 00:00:00.002765",
+      "params_long_period": 32,
+      "params_short_period": 8,
+      "params_signal_period": 12,
+      "params_threshold": 0.001,
+      "user_attrs_suggested_params": {
+        "short_period": 8,
+        "long_period": 32,
+        "signal_period": 12,
+        "threshold": 0.001
+      },
+      "user_attrs_train_score": -Infinity,
+      "user_attrs_train_scores": [
+        -Infinity,
+        -Infinity
+      ],
+      "state": "COMPLETE"
+    },
+    {
+      "number": 12,
+      "value": -Infinity,
+      "datetime_start": "2025-10-28 21:21:57.514163",
+      "datetime_complete": "2025-10-28 21:21:57.516550",
+      "duration": "0 days 00:00:00.002387",
+      "params_long_period": 40,
+      "params_short_period": 8,
+      "params_signal_period": 11,
+      "params_threshold": 0.011,
+      "user_attrs_suggested_params": {
+        "short_period": 8,
+        "long_period": 40,
+        "signal_period": 11,
+        "threshold": 0.011
+      },
+      "user_attrs_train_score": -Infinity,
+      "user_attrs_train_scores": [
+        -Infinity,
+        -Infinity
+      ],
+      "state": "COMPLETE"
+    },
+    {
+      "number": 13,
+      "value": -Infinity,
+      "datetime_start": "2025-10-28 21:21:57.516863",
+      "datetime_complete": "2025-10-28 21:21:57.519077",
+      "duration": "0 days 00:00:00.002214",
+      "params_long_period": 24,
+      "params_short_period": 10,
+      "params_signal_period": 11,
+      "params_threshold": 0.011,
+      "user_attrs_suggested_params": {
+        "short_period": 10,
+        "long_period": 24,
+        "signal_period": 11,
+        "threshold": 0.011
+      },
+      "user_attrs_train_score": -Infinity,
+      "user_attrs_train_scores": [
+        -Infinity,
+        -Infinity
+      ],
+      "state": "COMPLETE"
+    },
+    {
+      "number": 14,
+      "value": -Infinity,
+      "datetime_start": "2025-10-28 21:21:57.519385",
+      "datetime_complete": "2025-10-28 21:21:57.521781",
+      "duration": "0 days 00:00:00.002396",
+      "params_long_period": 32,
+      "params_short_period": 8,
+      "params_signal_period": 11,
+      "params_threshold": 0.011,
+      "user_attrs_suggested_params": {
+        "short_period": 8,
+        "long_period": 32,
+        "signal_period": 11,
+        "threshold": 0.011
+      },
+      "user_attrs_train_score": -Infinity,
+      "user_attrs_train_scores": [
+        -Infinity,
+        -Infinity
+      ],
+      "state": "COMPLETE"
+    },
+    {
+      "number": 15,
+      "value": -Infinity,
+      "datetime_start": "2025-10-28 21:21:57.522071",
+      "datetime_complete": "2025-10-28 21:21:57.524553",
+      "duration": "0 days 00:00:00.002482",
+      "params_long_period": 24,
+      "params_short_period": 8,
+      "params_signal_period": 9,
+      "params_threshold": 0.016,
+      "user_attrs_suggested_params": {
+        "short_period": 8,
+        "long_period": 24,
+        "signal_period": 9,
+        "threshold": 0.016
+      },
+      "user_attrs_train_score": -Infinity,
+      "user_attrs_train_scores": [
+        -Infinity,
+        -Infinity
+      ],
+      "state": "COMPLETE"
+    },
+    {
+      "number": 16,
+      "value": -Infinity,
+      "datetime_start": "2025-10-28 21:21:57.524878",
+      "datetime_complete": "2025-10-28 21:21:57.527180",
+      "duration": "0 days 00:00:00.002302",
+      "params_long_period": 32,
+      "params_short_period": 10,
+      "params_signal_period": 10,
+      "params_threshold": 0.006,
+      "user_attrs_suggested_params": {
+        "short_period": 10,
+        "long_period": 32,
+        "signal_period": 10,
+        "threshold": 0.006
+      },
+      "user_attrs_train_score": -Infinity,
+      "user_attrs_train_scores": [
+        -Infinity,
+        -Infinity
+      ],
+      "state": "COMPLETE"
+    },
+    {
+      "number": 17,
+      "value": -Infinity,
+      "datetime_start": "2025-10-28 21:21:57.527494",
+      "datetime_complete": "2025-10-28 21:21:57.529941",
+      "duration": "0 days 00:00:00.002447",
+      "params_long_period": 22,
+      "params_short_period": 12,
+      "params_signal_period": 9,
+      "params_threshold": 0.006,
+      "user_attrs_suggested_params": {
+        "short_period": 12,
+        "long_period": 22,
+        "signal_period": 9,
+        "threshold": 0.006
+      },
+      "user_attrs_train_score": -Infinity,
+      "user_attrs_train_scores": [
+        -Infinity,
+        -Infinity
+      ],
+      "state": "COMPLETE"
+    },
+    {
+      "number": 18,
+      "value": -Infinity,
+      "datetime_start": "2025-10-28 21:21:57.530218",
+      "datetime_complete": "2025-10-28 21:21:57.532409",
+      "duration": "0 days 00:00:00.002191",
+      "params_long_period": 40,
+      "params_short_period": 10,
+      "params_signal_period": 11,
+      "params_threshold": 0.016,
+      "user_attrs_suggested_params": {
+        "short_period": 10,
+        "long_period": 40,
+        "signal_period": 11,
+        "threshold": 0.016
+      },
+      "user_attrs_train_score": -Infinity,
+      "user_attrs_train_scores": [
+        -Infinity,
+        -Infinity
+      ],
+      "state": "COMPLETE"
+    },
+    {
+      "number": 19,
+      "value": -Infinity,
+      "datetime_start": "2025-10-28 21:21:57.532672",
+      "datetime_complete": "2025-10-28 21:21:57.534710",
+      "duration": "0 days 00:00:00.002038",
+      "params_long_period": 36,
+      "params_short_period": 8,
+      "params_signal_period": 7,
+      "params_threshold": 0.001,
+      "user_attrs_suggested_params": {
+        "short_period": 8,
+        "long_period": 36,
+        "signal_period": 7,
+        "threshold": 0.001
+      },
+      "user_attrs_train_score": -Infinity,
+      "user_attrs_train_scores": [
+        -Infinity,
+        -Infinity
+      ],
+      "state": "COMPLETE"
+    }
+  ]
+}

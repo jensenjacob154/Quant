@@ -1,0 +1,6 @@
+digraph ModelEngine {
+    rankdir=LR;
+    node [shape=box, style=rounded];
+    "macd_trend" [fillcolor=lightblue, style="rounded,filled"];
+    "breakout_strategy" [fillcolor=lightblue, style="rounded,filled"];
+}

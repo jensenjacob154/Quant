@@ -1,0 +1,43 @@
+schema_type: engine
+name: simple_engine
+version: 1.0.0
+description: Simple single-model engine for testing
+
+models:
+  - name: macd_model
+    type: base
+    category: trend_following
+    class_name: MACDModel
+    module: models.trend.macd
+    lookback_history: 50
+    training_history: 252
+    retrain_frequency: 21
+    warm_start: true
+    save_path: models/saved_states/macd_model.pkl
+    parameters:
+      short_period: 12
+      long_period: 26
+      signal_period: 9
+    required_features:
+      - close
+      - volume
+    auxiliary_dependencies: []
+
+features:
+  - close
+  - volume
+  - EMA_12
+  - EMA_26
+  - MACD
+
+execution:
+  parallel_models: false
+  save_intermediate: false
+  cache:
+    enabled: true
+    max_size: 500
+
+monitoring:
+  enabled: true
+  log_predictions: false
+  track_performance: true

@@ -1,0 +1,17 @@
+schema_type: model
+name: macd_test_model
+version: 1.0.0
+description: A simple trend-following model
+type: base
+class_name: MACDModel
+module: models.trend.macd
+lookback_history: 50
+training_history: 252
+retrain_frequency: 21
+parameters:
+  short_period: 12
+  long_period: 26
+required_features:
+- close
+auxiliary_dependencies: []
+settings: {}

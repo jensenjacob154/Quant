@@ -1,0 +1,9 @@
+schema_type: backtest
+name: simple_backtest
+description: A basic backtest run
+portfolio:
+  initial_capital: 100000
+trading_costs:
+  commission: 0.001
+metrics:
+- sharpe_ratio
